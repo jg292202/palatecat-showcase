@@ -1,0 +1,30 @@
+# PalateCAT Architecture
+
+## Overview
+
+PalateCAT is being developed as a multi-tenant platform for winery tasting experiences.
+
+The current application centers on a Go backend API with PostgreSQL persistence and SQL-first, type-safe data access through sqlc.
+
+The architecture is being developed incrementally. This document distinguishes between capabilities implemented in the current backend and infrastructure or services that remain part of the project's technical roadmap.
+
+## Current Backend Architecture
+
+The implemented backend follows this general request flow:
+
+Client
+  |
+  v
+REST API
+  |
+  v
+Authentication / Authorization Middleware
+  |
+  v
+HTTP Handlers
+  |
+  v
+sqlc-Generated Data Access
+  |
+  v
+PostgreSQL
