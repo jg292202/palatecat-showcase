@@ -180,6 +180,10 @@ More detailed architecture notes are available here:
 
 [Backend Architecture](docs/architecture.md)
 
+A visual diagram of the architecture can be found here:
+
+[PalateCAT Architecture Diagram](assets/PalateCAT_Architecture_Diagram.png)
+
 ---
 
 # Roadmap
