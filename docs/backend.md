@@ -59,33 +59,134 @@ The current API uses Gorilla Mux for HTTP route registration and request routing
 
 ## Backend Structure
 
-Conceptually, the private development repository organizes the backend around the following responsibilities:
+Conceptually, the private development repository separates the backend into the following responsibilities:
 
-```text
-cmd/
-  palatecat-api/
-    Application entry point
+- **Application entry point** - starts and configures the API
+- **Authentication** - JWT and staff authentication functionality
+- **Configuration** - runtime and environment configuration
+- **Database layer** - migrations, SQL queries, and sqlc-generated code
+- **Handlers** - domain-specific API and administrative handlers
+- **HTTP/server layer** - server-related functionality
+- **Middleware** - JWT authentication and administrative authorization
 
-internal/
-  auth/
-    Authentication functionality
+The public showcase intentionally documents this structure without reproducing the private source repository.
 
-  config/
-    Runtime configuration
+## Database Migrations
 
-  db/
-    Database migrations
-    SQL queries
-    sqlc-generated data-access code
+The backend currently contains versioned migrations for application areas including:
 
-  handlers/
-    Application REST handlers
-    Administrative handlers
-    Staff authentication
+- Users
+- Wineries
+- Wines
+- Tasting sessions
+- Varietals
+- Pairing items
+- Pairing experiences
+- User preferences
+- Staff users
+- Staff refresh tokens
 
-  http/
-    Server-related functionality
+Maintaining schema changes as migrations provides an explicit history of database evolution rather than relying on manually recreated development databases.
 
-  middleware/
-    JWT authentication
-    Administrative authorization
+## SQL-First Data Access
+
+Database operations are defined in SQL source files and used by sqlc to generate corresponding Go code.
+
+The current SQL query layer includes application domains such as:
+
+- Wineries
+- Wines
+- Varietals
+- Tasting sessions
+- User preferences
+- Pairing items
+- Pairing experiences
+- Staff users
+- Staff refresh tokens
+
+Working directly with SQL makes database behavior easier to inspect and reason about while sqlc provides compile-time integration with the Go application.
+
+It has also made schema and type alignment an important part of development. Changes to database structures or queries must remain consistent with the generated Go types and the handlers that consume them.
+
+## REST API Development
+
+Current API development spans several application domains.
+
+### Wineries
+
+Winery functionality includes operations for:
+
+- Creating wineries
+- Listing wineries
+- Retrieving individual wineries
+- Updating wineries
+- Deleting wineries
+
+Separate protected administrative routes provide privileged winery-management functionality.
+
+### Wines
+
+Wine functionality includes operations for:
+
+- Listing wines
+- Retrieving individual wines
+- Creating wines
+- Updating wines
+- Deleting wines
+
+The backend also contains separate administrative wine routes protected by authentication and administrative authorization.
+
+### Varietals
+
+Varietal functionality supports create, list, retrieve, update, and delete operations.
+
+Protected administrative equivalents are maintained separately.
+
+### Tasting Sessions
+
+Session functionality includes:
+
+- Session creation
+- Session retrieval
+- Session updates
+- Session deletion
+
+The backend also contains additional session-oriented operations supporting the broader tasting workflow.
+
+### User Preferences
+
+User-preference functionality supports:
+
+- Preference creation
+- Preference retrieval
+- Preference updates
+- Preference deletion
+
+### Pairing Items
+
+Pairing-item functionality includes:
+
+- Creating pairing items
+- Retrieving individual pairing items
+- Updating pairing items
+- Deleting pairing items
+- Listing pairing items associated with wines
+
+### Pairing Experiences
+
+Pairing-experience functionality supports:
+
+- Creating experiences
+- Listing experiences
+- Retrieving individual experiences
+- Updating experiences
+- Deleting experiences
+
+### Staff Authentication
+
+Staff authentication currently includes endpoints for:
+
+- Signup
+- Login
+- Token refresh
+- Logout
